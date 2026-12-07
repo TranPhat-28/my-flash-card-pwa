@@ -12,11 +12,7 @@ export const CollectionsList = () => {
         );
     }
 
-    return (
-        <ul className="space-y-3">
-            {collections.map((collection) => (
-                <CollectionItem key={collection.id} collection={collection} />
-            ))}
-        </ul>
-    );
+    return collections.map((collection) => (
+        <CollectionItem key={collection.id} collection={collection} />
+    ));
 };
