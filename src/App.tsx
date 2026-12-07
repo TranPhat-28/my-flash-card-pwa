@@ -1,5 +1,5 @@
 function App() {
-    return <div>Hello</div>;
+    return <button className="bg-blue-300">Welcome</button>;
 }
 
 export default App;
