@@ -15,27 +15,29 @@ export const CollectionItem = ({
     return (
         <div className="bg-pink-100 overflow-hidden rounded-lg border border-base-300 shadow-sm p-4 gap-4 flex flex-col">
             {/* Summary */}
-            <div className="flex gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0 flex-1">
                     <h2 className="font-medium">{collection.name}</h2>
-                    {collection.description && (
-                        <p className="mt-1 text-sm">{collection.description}</p>
-                    )}
-                </div>
-                <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
-                    <span className="mr-2 text-sm">
+                    <p
+                        className={`mt-1 text-sm ${isExpanded ? "" : "text-ellipsis overflow-hidden whitespace-nowrap"}`}
+                    >
+                        {collection.description ?? "No description"}
+                    </p>
+                    <span className="mr-2 text-sm w-full text-center italic">
                         {collection.flashCards.length} card(s)
                     </span>
+                </div>
+                <div className="flex flex-col items-center gap-2 w-20">
                     <button
                         type="button"
-                        className="btn btn-outline btn-primary btn-sm w-20"
+                        className="btn btn-outline btn-primary btn-sm w-full"
                         onClick={() => setIsExpanded((expanded) => !expanded)}
                     >
                         {isExpanded ? "Collapse" : "Expand"}
                     </button>
                     <button
                         type="button"
-                        className="btn btn-outline btn-error btn-sm"
+                        className="btn btn-outline btn-error btn-sm w-full"
                         onClick={() =>
                             dispatch(removeCollection(collection.id))
                         }
@@ -48,14 +50,14 @@ export const CollectionItem = ({
             {/* Collapsible Content */}
             <div hidden={!isExpanded}>
                 {collection.flashCards.length > 0 ? (
-                    <ul className="divide-y divide-base-300">
+                    <div className="flex flex-col gap-2 mt-4">
                         {collection.flashCards.map((flashCard) => (
                             <FlashcardItem
                                 key={flashCard.id}
                                 flashcard={flashCard}
                             />
                         ))}
-                    </ul>
+                    </div>
                 ) : (
                     <p className="text-sm italic">
                         This collection has no flashcards yet.

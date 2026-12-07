@@ -1,6 +1,9 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { v4 as uuidv4 } from "uuid";
-import type { CollectionData } from "../types/collectionSlice/types";
+import type {
+    CollectionData,
+    FlashCardData,
+} from "../types/collectionSlice/types";
 
 type NewCollectionData = Omit<CollectionData, "id" | "flashCards"> & {
     flashCards?: Omit<CollectionData["flashCards"][number], "id">[];
@@ -9,6 +12,16 @@ type NewCollectionData = Omit<CollectionData, "id" | "flashCards"> & {
 type EditCollectionPayload = {
     id: CollectionData["id"];
     changes: Partial<Omit<CollectionData, "id">>;
+};
+
+type AddFlashCardInput = {
+    collectionId: CollectionData["id"];
+    flashCard: Omit<FlashCardData, "id">;
+};
+
+type AddFlashCardPayload = {
+    collectionId: CollectionData["id"];
+    flashCard: FlashCardData;
 };
 
 const collectionSlice = createSlice({
@@ -36,6 +49,26 @@ const collectionSlice = createSlice({
             state,
             action: PayloadAction<CollectionData["id"]>,
         ) => state.filter((collection) => collection.id !== action.payload),
+        addFlashCard: {
+            reducer: (state, action: PayloadAction<AddFlashCardPayload>) => {
+                const collection = state.find(
+                    ({ id }) => id === action.payload.collectionId,
+                );
+
+                if (collection) {
+                    collection.flashCards.push(action.payload.flashCard);
+                }
+            },
+            prepare: ({ collectionId, flashCard }: AddFlashCardInput) => ({
+                payload: {
+                    collectionId,
+                    flashCard: {
+                        ...flashCard,
+                        id: uuidv4(),
+                    },
+                },
+            }),
+        },
         editCollection: (
             state,
             action: PayloadAction<EditCollectionPayload>,
@@ -49,6 +82,6 @@ const collectionSlice = createSlice({
     },
 });
 
-export const { addCollection, removeCollection, editCollection } =
+export const { addCollection, removeCollection, addFlashCard, editCollection } =
     collectionSlice.actions;
 export default collectionSlice.reducer;
