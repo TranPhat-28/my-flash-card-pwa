@@ -1,8 +1,12 @@
+import { PageHeader } from "../components/PageHeader";
+
 function RevisionPage() {
     return (
         <section className="space-y-4">
-            <h1 className="text-3xl font-semibold">Revision</h1>
-            <p className="text-slate-600">Review your vocabulary here.</p>
+            <PageHeader
+                heading="Revision"
+                description="Revise your flash cards here."
+            />
         </section>
     );
 }
