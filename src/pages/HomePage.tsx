@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { addFlashCard } from "../store/slices/collectionSlice";
 import type { FlashCardData } from "../store/types/collectionSlice/types";
@@ -53,6 +54,7 @@ function HomePage() {
                 flashCard,
             }),
         );
+        toast.success("Term added!");
         setCollectionId("");
         setTerm("");
         setDefinition("");

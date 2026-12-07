@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
 import { useAppDispatch } from "../store/hooks";
 import { addCollection } from "../store/slices/collectionSlice";
 
@@ -26,6 +27,7 @@ export const AddCollectionButton = () => {
                 flashCards: [],
             }),
         );
+        toast.success("Collection added!");
         setCollectionName("");
         setCollectionDescription("");
         setNameError("");
