@@ -4,8 +4,8 @@ function HomePage() {
     return (
         <section className="space-y-4">
             <PageHeader
-                heading="Welcome"
-                description="This is your home route boilerplate."
+                heading="Welcome back!"
+                description="Add new terms to keep our learning journey going!"
             />
         </section>
     );

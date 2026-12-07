@@ -6,8 +6,8 @@ function CollectionPage() {
     return (
         <section className="space-y-4">
             <PageHeader
-                heading="Collections"
-                description="Manage your flash card collections here."
+                heading="Collections Manager"
+                description="Manage your flash card collections and terms here."
             />
             <CollectionsList />
             <AddCollectionButton />
