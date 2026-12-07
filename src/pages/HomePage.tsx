@@ -72,16 +72,10 @@ function HomePage() {
 
             {/* No Collection notice. */}
             {collections.length === 0 && (
-                <div
-                    className="rounded-lg border border-sky-200 bg-sky-50 p-4 text-slate-700"
-                    role="status"
-                >
+                <div className="alert alert-info" role="status">
                     <span>
                         Create a collection before adding a term.{" "}
-                        <Link
-                            to="/collections"
-                            className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-900"
-                        >
+                        <Link to="/collections" className="link link-primary">
                             Go to collections
                         </Link>
                     </span>
@@ -89,7 +83,7 @@ function HomePage() {
             )}
 
             {/* New Term Form */}
-            <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-6 text-slate-900 shadow-sm">
+            <div className="space-y-4 rounded-lg border border-base-300 bg-base-200 p-6 text-base-content shadow-sm">
                 <div>
                     <label
                         htmlFor="collection"
@@ -99,7 +93,7 @@ function HomePage() {
                     </label>
                     <select
                         id="collection"
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 disabled:bg-slate-100 disabled:text-slate-500"
+                        className="select select-bordered w-full"
                         value={collectionId}
                         disabled={collections.length === 0}
                         onChange={(event) => {
@@ -126,7 +120,7 @@ function HomePage() {
                     <input
                         id="term"
                         type="text"
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                        className="input input-bordered w-full"
                         value={term}
                         onChange={(event) => {
                             setTerm(event.target.value);
@@ -144,7 +138,7 @@ function HomePage() {
                     </label>
                     <textarea
                         id="definition"
-                        className="min-h-24 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                        className="textarea textarea-bordered min-h-24 w-full"
                         value={definition}
                         onChange={(event) => {
                             setDefinition(event.target.value);
@@ -163,7 +157,7 @@ function HomePage() {
                     <input
                         id="pronunciation"
                         type="text"
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                        className="input input-bordered w-full"
                         value={pronunciation}
                         onChange={(event) =>
                             setPronunciation(event.target.value)
@@ -180,7 +174,7 @@ function HomePage() {
                     </label>
                     <textarea
                         id="example-sentence"
-                        className="min-h-24 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                        className="textarea textarea-bordered min-h-24 w-full"
                         value={exampleSentence}
                         onChange={(event) =>
                             setExampleSentence(event.target.value)
@@ -189,14 +183,14 @@ function HomePage() {
                 </div>
 
                 {error && (
-                    <p role="alert" className="text-sm text-red-600">
+                    <p role="alert" className="text-sm text-error">
                         {error}
                     </p>
                 )}
 
                 <button
                     type="button"
-                    className="rounded-lg bg-slate-900 px-4 py-2 font-medium text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="btn btn-primary"
                     disabled={collections.length === 0}
                     onClick={handleAddTerm}
                 >

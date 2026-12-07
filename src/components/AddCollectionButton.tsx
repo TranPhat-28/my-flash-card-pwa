@@ -39,7 +39,7 @@ export const AddCollectionButton = () => {
             <button
                 type="button"
                 onClick={() => setIsAddingCollection(true)}
-                className="rounded-lg bg-slate-900 px-4 py-2 font-medium text-white transition hover:bg-slate-700"
+                className="btn btn-primary"
             >
                 Add collection
             </button>
@@ -47,7 +47,7 @@ export const AddCollectionButton = () => {
     }
 
     return (
-        <div className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
+        <div className="space-y-3 rounded-lg border border-base-300 bg-base-100 p-4 text-base-content">
             <div className="space-y-1">
                 <label
                     htmlFor="collection-name"
@@ -69,13 +69,13 @@ export const AddCollectionButton = () => {
                     aria-describedby={
                         nameError ? "collection-name-error" : undefined
                     }
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                    className="input input-bordered w-full"
                 />
                 {nameError && (
                     <p
                         id="collection-name-error"
                         role="alert"
-                        className="text-sm text-red-600"
+                        className="text-sm text-error"
                     >
                         {nameError}
                     </p>
@@ -96,14 +96,14 @@ export const AddCollectionButton = () => {
                         setCollectionDescription(event.target.value)
                     }
                     maxLength={500}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                    className="input input-bordered w-full"
                 />
             </div>
             <div className="flex gap-2">
                 <button
                     type="button"
                     onClick={handleCreateCollection}
-                    className="rounded-lg bg-slate-900 px-4 py-2 font-medium text-white transition hover:bg-slate-700"
+                    className="btn btn-primary"
                 >
                     Create collection
                 </button>
@@ -115,7 +115,7 @@ export const AddCollectionButton = () => {
                         setNameError("");
                         setIsAddingCollection(false);
                     }}
-                    className="rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-700 transition hover:bg-slate-100"
+                    className="btn btn-ghost"
                 >
                     Cancel
                 </button>

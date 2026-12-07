@@ -6,7 +6,7 @@ export const CollectionsList = () => {
 
     if (collections.length === 0) {
         return (
-            <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-slate-600">
+            <p className="rounded-lg border border-dashed border-base-300 p-6 text-center text-base-content/70">
                 No collections yet. Add one to get started.
             </p>
         );

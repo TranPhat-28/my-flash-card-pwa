@@ -13,7 +13,7 @@ export const CollectionItem = ({
     const [isExpanded, setIsExpanded] = useState(false);
 
     return (
-        <div className="bg-pink-100 overflow-hidden rounded-lg border border-base-300 shadow-sm p-4 gap-4 flex flex-col">
+        <div className="flex flex-col gap-4 overflow-hidden rounded-lg border border-base-300 bg-base-200 p-4 text-base-content shadow-sm">
             {/* Summary */}
             <div className="flex gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0 flex-1">
