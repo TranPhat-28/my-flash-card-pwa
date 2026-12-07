@@ -3,6 +3,7 @@ import { useAppDispatch } from "../store/hooks";
 import { removeCollection } from "../store/slices/collectionSlice";
 import type { CollectionData } from "../store/types/collectionSlice/types";
 import { FlashcardItem } from "./FlashcardItem";
+import { toast } from "react-toastify";
 
 export const CollectionItem = ({
     collection,
@@ -38,9 +39,10 @@ export const CollectionItem = ({
                     <button
                         type="button"
                         className="btn btn-outline btn-error btn-sm w-full"
-                        onClick={() =>
-                            dispatch(removeCollection(collection.id))
-                        }
+                        onClick={() => {
+                            dispatch(removeCollection(collection.id));
+                            toast.error("Collection deleted!");
+                        }}
                     >
                         Delete
                     </button>

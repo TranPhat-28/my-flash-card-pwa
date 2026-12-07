@@ -75,7 +75,10 @@ function HomePage() {
                 <div className="alert alert-info" role="status">
                     <span>
                         Create a collection before adding a term.{" "}
-                        <Link to="/collections" className="link link-primary">
+                        <Link
+                            to="/collections"
+                            className="link link-primary font-bold"
+                        >
                             Go to collections
                         </Link>
                     </span>
