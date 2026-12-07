@@ -17,10 +17,14 @@ export default defineConfig({
             },
 
             manifest: {
-                name: "my-flash-card",
-                short_name: "flash-card",
-                description: "my-flash-card",
-                theme_color: "#ffffff",
+                name: "My Flash Card",
+                short_name: "Flash Card",
+                description: "Learn vocabulary with minimal effort!",
+                start_url: "/my-flash-card-pwa/",
+                scope: "/my-flash-card-pwa/",
+                display: "standalone",
+                background_color: "#000000",
+                theme_color: "#000000",
             },
 
             workbox: {
