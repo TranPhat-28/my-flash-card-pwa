@@ -24,6 +24,15 @@ type AddFlashCardPayload = {
     flashCard: FlashCardData;
 };
 
+type FlashCardTarget = {
+    collectionId: CollectionData["id"];
+    flashCardId: FlashCardData["id"];
+};
+
+type EditFlashCardPayload = FlashCardTarget & {
+    changes: Partial<Omit<FlashCardData, "id">>;
+};
+
 const collectionSlice = createSlice({
     name: "collections",
     initialState: [] as CollectionData[],
@@ -69,6 +78,29 @@ const collectionSlice = createSlice({
                 },
             }),
         },
+        removeFlashCard: (state, action: PayloadAction<FlashCardTarget>) => {
+            const collection = state.find(
+                ({ id }) => id === action.payload.collectionId,
+            );
+
+            if (collection) {
+                collection.flashCards = collection.flashCards.filter(
+                    ({ id }) => id !== action.payload.flashCardId,
+                );
+            }
+        },
+        editFlashCard: (state, action: PayloadAction<EditFlashCardPayload>) => {
+            const collection = state.find(
+                ({ id }) => id === action.payload.collectionId,
+            );
+            const flashCard = collection?.flashCards.find(
+                ({ id }) => id === action.payload.flashCardId,
+            );
+
+            if (flashCard) {
+                Object.assign(flashCard, action.payload.changes);
+            }
+        },
         editCollection: (
             state,
             action: PayloadAction<EditCollectionPayload>,
@@ -82,6 +114,12 @@ const collectionSlice = createSlice({
     },
 });
 
-export const { addCollection, removeCollection, addFlashCard, editCollection } =
-    collectionSlice.actions;
+export const {
+    addCollection,
+    removeCollection,
+    addFlashCard,
+    removeFlashCard,
+    editFlashCard,
+    editCollection,
+} = collectionSlice.actions;
 export default collectionSlice.reducer;

@@ -177,6 +177,7 @@ export const CollectionItem = ({
                         {collection.flashCards.map((flashCard) => (
                             <FlashcardItem
                                 key={flashCard.id}
+                                collectionId={collection.id}
                                 flashcard={flashCard}
                             />
                         ))}
