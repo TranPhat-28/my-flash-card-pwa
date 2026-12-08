@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { shuffle } from "fast-shuffle";
@@ -10,6 +10,7 @@ import { AnimatedFlashcards } from "../components/AnimatedFlashcards";
 export const RevisionMode = () => {
     const { state } = useLocation();
     const navigate = useNavigate();
+    const [isExiting, setIsExiting] = useState(false);
 
     // Read data from store
     const collections = useAppSelector((store) => store.collections);
@@ -71,13 +72,21 @@ export const RevisionMode = () => {
     }
 
     return (
-        <div className="fixed left-0 top-0 z-50 h-screen w-screen overflow-hidden bg-base-100 text-base-content flex flex-col">
+        <div
+            className={`revision-mode-enter fixed left-0 top-0 z-50 flex h-screen w-screen flex-col overflow-hidden 
+                bg-base-100 text-base-content ${isExiting ? "revision-mode-exit pointer-events-none" : ""}`}
+            onAnimationEnd={(event) => {
+                if (isExiting && event.animationName === "revisionModeExit") {
+                    navigate("/revision");
+                }
+            }}
+        >
             <header className="flex justify-end p-4">
                 <button
                     type="button"
                     className="btn btn-outline btn-error btn-square"
                     aria-label="Exit revision mode"
-                    onClick={() => navigate("/revision")}
+                    onClick={() => setIsExiting(true)}
                 >
                     X
                 </button>
