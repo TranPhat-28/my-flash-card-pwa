@@ -112,7 +112,16 @@ function RevisionPage() {
                 <button
                     type="button"
                     className="btn btn-primary w-full"
-                    onClick={() => navigate("/revision-mode")}
+                    onClick={() =>
+                        navigate("/revision-mode", {
+                            state: {
+                                mode,
+                                selectedCollectionIds: [
+                                    ...selectedCollectionIds,
+                                ],
+                            },
+                        })
+                    }
                 >
                     Start
                 </button>

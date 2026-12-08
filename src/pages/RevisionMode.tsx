@@ -1,21 +1,93 @@
-import { useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { shuffle } from "fast-shuffle";
+import { isRevisionSettings } from "../types";
+import { isCollectionData } from "../store/types/collectionSlice/typeGuards";
+import { useAppSelector } from "../store/hooks";
+import { AnimatedFlashcards } from "../components/AnimatedFlashcards";
 
 export const RevisionMode = () => {
+    const { state } = useLocation();
     const navigate = useNavigate();
 
+    // Read data from store
+    const collections = useAppSelector((store) => store.collections);
+    const settings = isRevisionSettings(state) ? state : undefined;
+    const resolvedCollections = useMemo(
+        () =>
+            settings
+                ? settings.selectedCollectionIds.map((collectionId) =>
+                      collections.find(({ id }) => id === collectionId),
+                  )
+                : [],
+        [collections, settings],
+    );
+    const selectedCollections = useMemo(
+        () => resolvedCollections.filter(isCollectionData),
+        [resolvedCollections],
+    );
+
+    // Validate settings and data before proceeding
+    const hasValidCollectionScope =
+        settings !== undefined &&
+        settings.selectedCollectionIds.length > 0 &&
+        new Set(settings.selectedCollectionIds).size ===
+            settings.selectedCollectionIds.length &&
+        settings.selectedCollectionIds.every(
+            (collectionId) => collectionId.trim().length > 0,
+        ) &&
+        selectedCollections.length === settings.selectedCollectionIds.length &&
+        resolvedCollections.length === settings.selectedCollectionIds.length;
+
+    const hasValidSettings = settings !== undefined && hasValidCollectionScope;
+    const hasRedirected = useRef(false);
+    const shuffledFlashcards = useMemo(() => {
+        if (!hasValidSettings) {
+            return [];
+        }
+
+        const allFlashcards = selectedCollections.flatMap(
+            ({ flashCards }) => flashCards,
+        );
+
+        return shuffle(allFlashcards);
+    }, [hasValidSettings, selectedCollections]);
+
+    // Redirect to Revision Page if settings or data are invalid
+    useEffect(() => {
+        if (!hasValidSettings && !hasRedirected.current) {
+            hasRedirected.current = true;
+            toast.error(
+                "Invalid revision settings or collection data. Please configure again.",
+            );
+            navigate("/revision", { replace: true });
+        }
+    }, [hasValidSettings, navigate]);
+
+    // Do not render the component if settings or data are invalid
+    if (!hasValidSettings) {
+        return null;
+    }
+
     return (
-        <div className="fixed left-0 top-0 z-50 h-screen w-screen overflow-hidden bg-base-100 text-base-content">
+        <div className="fixed left-0 top-0 z-50 h-screen w-screen overflow-hidden bg-base-100 text-base-content flex flex-col">
             <header className="flex justify-end p-4">
                 <button
                     type="button"
-                    className="btn btn-ghost btn-square"
+                    className="btn btn-outline btn-error btn-square"
                     aria-label="Exit revision mode"
                     onClick={() => navigate("/revision")}
                 >
                     X
                 </button>
             </header>
-            <main className="p-6">Revision Mode</main>
+            <main className="flex flex-col flex-1 p-6 gap-20">
+                <AnimatedFlashcards
+                    flashcards={shuffledFlashcards}
+                    mode={settings.mode}
+                />
+            </main>
         </div>
     );
 };
