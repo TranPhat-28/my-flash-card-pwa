@@ -1,21 +1,18 @@
-import { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import CollectionPage from "./pages/CollectionPage";
 import HomePage from "./pages/HomePage";
 import RevisionPage from "./pages/RevisionPage";
 import SettingsPage from "./pages/SettingsPage";
-import { isAppTheme, themeStorageKey, type AppTheme } from "./theme";
+import { useAppDispatch, useAppSelector } from "./store/hooks";
+import { setAppTheme } from "./store/slices/appThemeSlice";
 
 function App() {
-    const [theme, setTheme] = useState<AppTheme>(() => {
-        const savedTheme = localStorage.getItem(themeStorageKey);
-        return isAppTheme(savedTheme) ? savedTheme : "light";
-    });
+    const theme = useAppSelector((state) => state.appTheme);
+    const dispatch = useAppDispatch();
 
-    useEffect(() => {
-        localStorage.setItem(themeStorageKey, theme);
-    }, [theme]);
+    const handleThemeChange = (selectedTheme: typeof theme) =>
+        dispatch(setAppTheme(selectedTheme));
 
     return (
         <BrowserRouter basename="/my-flash-card-pwa">
@@ -73,7 +70,7 @@ function App() {
                             element={
                                 <SettingsPage
                                     theme={theme}
-                                    onThemeChange={setTheme}
+                                    onThemeChange={handleThemeChange}
                                 />
                             }
                         />
