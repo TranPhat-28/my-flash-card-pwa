@@ -149,6 +149,7 @@ function RevisionPage() {
                 <button
                     type="button"
                     className="btn btn-primary w-full"
+                    disabled={selectedCollectionsCount === 0}
                     onClick={() =>
                         navigate("/revision-mode", {
                             state: {
