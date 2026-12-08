@@ -14,7 +14,7 @@ function SettingsPage({ theme, onThemeChange }: SettingsPageProps) {
                 description="Manage your app settings and customization."
             />
 
-            <div className="max-w-lg space-y-3 rounded-lg border border-base-300 bg-base-200 p-6">
+            <div className="space-y-3 rounded-lg border border-base-300 bg-base-200 p-6">
                 <label
                     htmlFor="app-theme"
                     className="block font-medium text-base-content"
