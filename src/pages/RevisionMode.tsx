@@ -82,6 +82,7 @@ export const RevisionMode = () => {
                     X
                 </button>
             </header>
+            {/* Card container */}
             <main className="flex flex-col flex-1 p-6 gap-20">
                 <AnimatedFlashcards
                     flashcards={shuffledFlashcards}
