@@ -6,12 +6,15 @@ import {
 import { isAppTheme, themeStorageKey } from "../theme";
 import appThemeReducer from "./slices/appThemeSlice";
 import collectionReducer from "./slices/collectionSlice";
+import { readPersistedCollections } from "./types/collectionSlice/helpers";
+import { collectionsStorageKey } from "./types/collectionSlice/types";
 
 const savedTheme = getLocalStorageItem(themeStorageKey);
-// Preload only a valid theme; other slices use their own initial state.
-const persistedState = isAppTheme(savedTheme)
-    ? { appTheme: savedTheme }
-    : undefined;
+const persistedCollections = readPersistedCollections();
+const persistedState = {
+    appTheme: isAppTheme(savedTheme) ? savedTheme : "light",
+    collections: persistedCollections ?? [],
+};
 
 export const store = configureStore({
     reducer: {
@@ -23,13 +26,20 @@ export const store = configureStore({
 
 // Persist theme changes without rewriting storage for unrelated actions.
 let previousTheme = store.getState().appTheme;
+let previousCollections = store.getState().collections;
 
 store.subscribe(() => {
     const theme = store.getState().appTheme;
+    const collections = store.getState().collections;
 
     if (theme !== previousTheme) {
         setLocalStorageItem(themeStorageKey, theme);
         previousTheme = theme;
+    }
+
+    if (collections !== previousCollections) {
+        setLocalStorageItem(collectionsStorageKey, JSON.stringify(collections));
+        previousCollections = collections;
     }
 });
 

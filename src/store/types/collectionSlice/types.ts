@@ -1,3 +1,5 @@
+export const collectionsStorageKey = "my-flash-card-collections";
+
 export interface FlashCardData {
     id: string;
     term: string;
