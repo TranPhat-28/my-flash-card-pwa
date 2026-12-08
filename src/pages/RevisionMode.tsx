@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { shuffle } from "fast-shuffle";
+import Confetti from "react-confetti";
 import { isRevisionSettings } from "../types";
 import { isCollectionData } from "../store/types/collectionSlice/typeGuards";
 import { useAppSelector } from "../store/hooks";
@@ -11,6 +12,7 @@ export const RevisionMode = () => {
     const { state } = useLocation();
     const navigate = useNavigate();
     const [isExiting, setIsExiting] = useState(false);
+    const [isRevisionDone, setIsRevisionDone] = useState(false);
 
     // Read data from store
     const collections = useAppSelector((store) => store.collections);
@@ -81,6 +83,16 @@ export const RevisionMode = () => {
                 }
             }}
         >
+            {isRevisionDone && (
+                <Confetti
+                    className="pointer-events-none"
+                    width={window.innerWidth}
+                    height={window.innerHeight}
+                    numberOfPieces={220}
+                    recycle={false}
+                    tweenDuration={1500}
+                />
+            )}
             <header className="flex justify-end p-4">
                 <button
                     type="button"
@@ -93,10 +105,29 @@ export const RevisionMode = () => {
             </header>
             {/* Card container */}
             <main className="flex flex-col flex-1 p-6 gap-20">
-                <AnimatedFlashcards
-                    flashcards={shuffledFlashcards}
-                    mode={settings.mode}
-                />
+                {isRevisionDone ? (
+                    <section
+                        className="flex flex-1 flex-col items-center justify-center gap-6 text-center"
+                        role="status"
+                    >
+                        <h1 className="text-4xl font-bold opacity-100 transition-opacity duration-500 ease-out starting:opacity-0 motion-reduce:transition-none">
+                            Revision done!
+                        </h1>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            onClick={() => setIsExiting(true)}
+                        >
+                            Exit
+                        </button>
+                    </section>
+                ) : (
+                    <AnimatedFlashcards
+                        flashcards={shuffledFlashcards}
+                        mode={settings.mode}
+                        onComplete={() => setIsRevisionDone(true)}
+                    />
+                )}
             </main>
         </div>
     );

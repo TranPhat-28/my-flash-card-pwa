@@ -7,9 +7,11 @@ import { CardContentRevealed } from "./CardContentRevealed";
 export const AnimatedFlashcards = ({
     flashcards,
     mode,
+    onComplete,
 }: {
     flashcards: FlashCardData[];
     mode: RevisionSettings["mode"];
+    onComplete: () => void;
 }) => {
     // Flashcard data
     const [currentCardIndex, setCurrentCardIndex] = useState(0);
@@ -47,6 +49,8 @@ export const AnimatedFlashcards = ({
         if (isRevealed) {
             if (hasNextCard) {
                 setTransitionPhase("fade-out");
+            } else {
+                onComplete();
             }
         } else {
             setIsRevealed(true);
@@ -104,7 +108,7 @@ export const AnimatedFlashcards = ({
                     type="button"
                     className="btn btn-primary w-full h-20"
                     onClick={handleAdvance}
-                    disabled={isTransitioning || (isRevealed && !hasNextCard)}
+                    disabled={isTransitioning}
                 >
                     {actionButtonText}
                 </button>
