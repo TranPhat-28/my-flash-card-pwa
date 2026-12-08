@@ -10,6 +10,14 @@ function RevisionPage() {
     const [selectedCollectionIds, setSelectedCollectionIds] = useState(
         () => new Set(collections.map(({ id }) => id)),
     );
+    const selectedCollectionsCount = collections.filter(({ id }) =>
+        selectedCollectionIds.has(id),
+    ).length;
+    const areAllCollectionsSelected =
+        collections.length > 0 &&
+        selectedCollectionsCount === collections.length;
+    const areSomeCollectionsSelected =
+        selectedCollectionsCount > 0 && !areAllCollectionsSelected;
 
     const toggleCollection = (collectionId: string) => {
         setSelectedCollectionIds((selectedIds) => {
@@ -71,35 +79,64 @@ function RevisionPage() {
             </div>
 
             <div className="space-y-3 rounded-lg border border-base-300 bg-base-200 p-6">
-                <h2 className="text-xl font-semibold">Revision Scope</h2>
+                <div className="flex items-center justify-between gap-3">
+                    <h2 className="text-xl font-semibold">Revision Scope</h2>
+
+                    <label className="flex shrink-0 cursor-pointer items-center gap-2 text-sm">
+                        <input
+                            type="checkbox"
+                            className="checkbox checkbox-primary checkbox-sm"
+                            checked={areAllCollectionsSelected}
+                            ref={(element) => {
+                                if (element) {
+                                    element.indeterminate =
+                                        areSomeCollectionsSelected;
+                                }
+                            }}
+                            onChange={(event) =>
+                                setSelectedCollectionIds(
+                                    event.target.checked
+                                        ? new Set(
+                                              collections.map(({ id }) => id),
+                                          )
+                                        : new Set(),
+                                )
+                            }
+                        />
+                        <span>Select all</span>
+                    </label>
+                </div>
                 {collections.length > 0 ? (
-                    <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
-                        {collections.map((collection) => (
-                            <label
-                                key={collection.id}
-                                className="flex cursor-pointer items-center gap-3 rounded-lg border border-base-300 bg-base-100 p-3"
-                            >
-                                <input
-                                    type="checkbox"
-                                    className="checkbox checkbox-primary checkbox-sm"
-                                    checked={selectedCollectionIds.has(
-                                        collection.id,
-                                    )}
-                                    onChange={() =>
-                                        toggleCollection(collection.id)
-                                    }
-                                />
-                                <span className="min-w-0">
-                                    <span className="block font-medium">
-                                        {collection.name}
+                    <>
+                        <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
+                            {collections.map((collection) => (
+                                <label
+                                    key={collection.id}
+                                    className="flex cursor-pointer items-center gap-3 rounded-lg border border-base-300 bg-base-100 p-3"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        className="checkbox checkbox-primary checkbox-sm"
+                                        checked={selectedCollectionIds.has(
+                                            collection.id,
+                                        )}
+                                        onChange={() =>
+                                            toggleCollection(collection.id)
+                                        }
+                                    />
+                                    <span className="min-w-0">
+                                        <span className="block font-medium">
+                                            {collection.name}
+                                        </span>
+                                        <span className="block text-sm text-base-content/70">
+                                            {collection.flashCards.length}{" "}
+                                            card(s)
+                                        </span>
                                     </span>
-                                    <span className="block text-sm text-base-content/70">
-                                        {collection.flashCards.length} card(s)
-                                    </span>
-                                </span>
-                            </label>
-                        ))}
-                    </div>
+                                </label>
+                            ))}
+                        </div>
+                    </>
                 ) : (
                     <p className="text-sm text-base-content/70" role="status">
                         No collections available. Create a collection to choose
