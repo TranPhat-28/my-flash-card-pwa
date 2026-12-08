@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { PageHeader } from "../components/PageHeader";
 import { useAppSelector } from "../store/hooks";
 
 function RevisionPage() {
+    const navigate = useNavigate();
     const collections = useAppSelector((state) => state.collections);
     const [mode, setMode] = useState<"forward" | "backward">("forward");
     const [selectedCollectionIds, setSelectedCollectionIds] = useState(
@@ -107,7 +109,11 @@ function RevisionPage() {
             </div>
 
             <div className="flex w-full">
-                <button type="button" className="btn btn-primary w-full">
+                <button
+                    type="button"
+                    className="btn btn-primary w-full"
+                    onClick={() => navigate("/revision-mode")}
+                >
                     Start
                 </button>
             </div>
