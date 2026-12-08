@@ -9,22 +9,23 @@ export const FlashcardEditModal = ({
     flashCardId,
     onClose,
 }: {
-    collectionId: string;
+    collectionId?: string;
     flashCardId?: string;
-    onClose: () => void;
+    onClose?: () => void;
 }) => {
-    // If flashcardId provided, load from store
+    // If collectionId and flashcardId provided, load from store
     // Otherwise, leave the fields empty for creating a new term
     const dispatch = useAppDispatch();
-    const flashcard = useAppSelector((state) => {
-        const collection = state.collections.find(
-            ({ id }) => id === collectionId,
-        );
-
-        return flashCardId !== undefined
+    const collection = useAppSelector((state) =>
+        state.collections.find(({ id }) => id === collectionId),
+    );
+    const hasCollections = useAppSelector(
+        (state) => state.collections.length > 0,
+    );
+    const flashcard =
+        flashCardId !== undefined
             ? collection?.flashCards.find(({ id }) => id === flashCardId)
             : undefined;
-    });
 
     const [term, setTerm] = useState(flashcard?.term ?? "");
     const [definition, setDefinition] = useState(flashcard?.definition ?? "");
@@ -35,7 +36,7 @@ export const FlashcardEditModal = ({
         flashcard?.exampleSentence ?? "",
     );
     const [error, setError] = useState("");
-    const fieldIdSuffix = flashCardId ?? `${collectionId}-new`;
+    const fieldIdSuffix = flashCardId ?? `${collectionId ?? "new"}-new`;
 
     // Populate the form fields with the term data when editing an existing term
     useEffect(() => {
@@ -66,7 +67,7 @@ export const FlashcardEditModal = ({
         };
 
         if (flashCardId !== undefined) {
-            if (!flashcard) {
+            if (!collectionId || !flashcard) {
                 toast.error("The flashcard could not be found.");
                 return;
             }
@@ -80,6 +81,11 @@ export const FlashcardEditModal = ({
             );
             toast.success("Flashcard updated!");
         } else {
+            if (!collectionId || !collection) {
+                setError("Choose a collection for this term.");
+                return;
+            }
+
             dispatch(
                 addFlashCard({
                     collectionId,
@@ -89,7 +95,12 @@ export const FlashcardEditModal = ({
             toast.success("Flashcard added!");
         }
 
-        onClose();
+        setTerm("");
+        setDefinition("");
+        setPronunciation("");
+        setExampleSentence("");
+        setError("");
+        onClose?.();
     };
 
     return (
@@ -181,16 +192,21 @@ export const FlashcardEditModal = ({
                     type="button"
                     className="btn btn-primary btn-sm"
                     onClick={handleSave}
+                    disabled={
+                        flashCardId !== undefined ? !flashcard : !hasCollections
+                    }
                 >
                     {flashCardId !== undefined ? "Save changes" : "Add term"}
                 </button>
-                <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={onClose}
-                >
-                    Cancel
-                </button>
+                {onClose && (
+                    <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={onClose}
+                    >
+                        Cancel
+                    </button>
+                )}
             </div>
         </div>
     );

@@ -1,67 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { toast } from "react-toastify";
-import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { addFlashCard } from "../store/slices/collectionSlice";
-import type { FlashCardData } from "../store/types/collectionSlice/types";
+import { useAppSelector } from "../store/hooks";
 import { PageHeader } from "../components/PageHeader";
+import { FlashcardEditModal } from "../components/FlashcardEditModal";
 
 function HomePage() {
     const collections = useAppSelector((state) => state.collections);
-    const dispatch = useAppDispatch();
     const [collectionId, setCollectionId] = useState("");
-    const [term, setTerm] = useState("");
-    const [definition, setDefinition] = useState("");
-    const [pronunciation, setPronunciation] = useState("");
-    const [exampleSentence, setExampleSentence] = useState("");
-    const [error, setError] = useState("");
-
-    const handleAddTerm = () => {
-        const normalizedTerm = term.trim();
-        const normalizedDefinition = definition.trim();
-
-        if (!normalizedTerm || !normalizedDefinition) {
-            setError("Enter both a term and its definition.");
-            return;
-        }
-
-        const selectedCollection = collections.find(
-            (collection) => collection.id === collectionId,
-        );
-
-        if (!selectedCollection) {
-            setError("Choose a collection for this term.");
-            return;
-        }
-
-        const flashCard: Omit<FlashCardData, "id"> = {
-            term: normalizedTerm,
-            definition: normalizedDefinition,
-        };
-        const normalizedPronunciation = pronunciation.trim();
-        const normalizedExampleSentence = exampleSentence.trim();
-
-        if (normalizedPronunciation) {
-            flashCard.pronunciation = normalizedPronunciation;
-        }
-        if (normalizedExampleSentence) {
-            flashCard.exampleSentence = normalizedExampleSentence;
-        }
-
-        dispatch(
-            addFlashCard({
-                collectionId: selectedCollection.id,
-                flashCard,
-            }),
-        );
-        toast.success("Term added!");
-        setCollectionId("");
-        setTerm("");
-        setDefinition("");
-        setPronunciation("");
-        setExampleSentence("");
-        setError("");
-    };
 
     return (
         <section className="space-y-6">
@@ -99,10 +44,9 @@ function HomePage() {
                         className="select select-bordered w-full"
                         value={collectionId}
                         disabled={collections.length === 0}
-                        onChange={(event) => {
-                            setCollectionId(event.target.value);
-                            setError("");
-                        }}
+                        onChange={(event) =>
+                            setCollectionId(event.target.value)
+                        }
                     >
                         <option value="">Choose a collection</option>
                         {collections.map((collection) => (
@@ -112,93 +56,7 @@ function HomePage() {
                         ))}
                     </select>
                 </div>
-
-                <div>
-                    <label
-                        htmlFor="term"
-                        className="mb-1 block text-sm font-medium"
-                    >
-                        Term
-                    </label>
-                    <input
-                        id="term"
-                        type="text"
-                        className="input input-bordered w-full"
-                        value={term}
-                        onChange={(event) => {
-                            setTerm(event.target.value);
-                            setError("");
-                        }}
-                    />
-                </div>
-
-                <div>
-                    <label
-                        htmlFor="definition"
-                        className="mb-1 block text-sm font-medium"
-                    >
-                        Definition
-                    </label>
-                    <textarea
-                        id="definition"
-                        className="textarea textarea-bordered min-h-24 w-full"
-                        value={definition}
-                        onChange={(event) => {
-                            setDefinition(event.target.value);
-                            setError("");
-                        }}
-                    />
-                </div>
-
-                <div>
-                    <label
-                        htmlFor="pronunciation"
-                        className="mb-1 block text-sm font-medium"
-                    >
-                        Pronunciation (optional)
-                    </label>
-                    <input
-                        id="pronunciation"
-                        type="text"
-                        className="input input-bordered w-full"
-                        value={pronunciation}
-                        onChange={(event) =>
-                            setPronunciation(event.target.value)
-                        }
-                    />
-                </div>
-
-                <div>
-                    <label
-                        htmlFor="example-sentence"
-                        className="mb-1 block text-sm font-medium"
-                    >
-                        Example sentence (optional)
-                    </label>
-                    <textarea
-                        id="example-sentence"
-                        className="textarea textarea-bordered min-h-24 w-full"
-                        value={exampleSentence}
-                        onChange={(event) =>
-                            setExampleSentence(event.target.value)
-                        }
-                    />
-                </div>
-
-                {error && (
-                    <p role="alert" className="text-sm text-error">
-                        {error}
-                    </p>
-                )}
-
-                <button
-                    type="button"
-                    className="btn btn-primary"
-                    disabled={collections.length === 0}
-                    onClick={handleAddTerm}
-                >
-                    Add term
-                </button>
+                <FlashcardEditModal collectionId={collectionId || undefined} />
             </div>
         </section>
     );
