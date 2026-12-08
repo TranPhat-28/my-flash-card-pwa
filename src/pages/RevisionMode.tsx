@@ -110,12 +110,18 @@ export const RevisionMode = () => {
                         className="flex flex-1 flex-col items-center justify-center gap-6 text-center"
                         role="status"
                     >
-                        <h1 className="text-4xl font-bold opacity-100 transition-opacity duration-500 ease-out starting:opacity-0 motion-reduce:transition-none">
-                            Revision done!
-                        </h1>
+                        <div className="flex flex-col gap-2 opacity-100 transition-opacity duration-500 ease-out starting:opacity-0 motion-reduce:transition-none">
+                            <h1 className="text-4xl font-bold">
+                                Revision done!
+                            </h1>
+
+                            <p className="text-sm italic">
+                                Great job! Keep up the good work.
+                            </p>
+                        </div>
                         <button
                             type="button"
-                            className="btn btn-primary"
+                            className="btn btn-primary text-xl"
                             onClick={() => setIsExiting(true)}
                         >
                             Exit

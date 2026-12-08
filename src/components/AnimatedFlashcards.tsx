@@ -106,7 +106,7 @@ export const AnimatedFlashcards = ({
             <div className="w-full">
                 <button
                     type="button"
-                    className="btn btn-primary w-full h-20"
+                    className="btn btn-primary w-full h-20 text-xl"
                     onClick={handleAdvance}
                     disabled={isTransitioning}
                 >

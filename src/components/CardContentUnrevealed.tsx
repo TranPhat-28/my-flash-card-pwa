@@ -10,7 +10,17 @@ export const CardContentUnrevealed = ({
 }) => {
     return (
         <div className="bg-base-300 border rounded shadow flex h-full w-full items-center justify-center p-6 text-center">
-            {mode === "forward" ? cardData.term : cardData.definition}
+            {mode === "forward" ? (
+                <div>
+                    <p>Term:</p>
+                    <p className="text-2xl font-bold">{cardData.term}</p>
+                </div>
+            ) : (
+                <div>
+                    <p>Definition:</p>
+                    <p className="text-2xl font-bold">{cardData.definition}</p>
+                </div>
+            )}
         </div>
     );
 };
