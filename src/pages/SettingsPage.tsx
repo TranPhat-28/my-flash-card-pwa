@@ -85,7 +85,7 @@ function SettingsPage({ theme, onThemeChange }: SettingsPageProps) {
                             d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                         ></path>
                     </svg>
-                    <span>Feature coming soon. Stay tuned! 🫡</span>
+                    <span>Coming soon. Stay tuned! 🫡</span>
                 </div>
             </div>
             <div className="space-y-3 rounded-lg border border-base-300 bg-base-200 p-6">
@@ -97,9 +97,8 @@ function SettingsPage({ theme, onThemeChange }: SettingsPageProps) {
                 </label>
                 <p>
                     Allows you to sync your collections across multiple devices.
-                    You can enable cloud sync by signing in with your account.
-                    Your data will be securely stored in the cloud and
-                    accessible from any device.
+                    Your data will be stored in the cloud and accessible from
+                    any device.
                 </p>
                 <div role="alert" className="alert alert-info alert-soft">
                     <svg
@@ -115,7 +114,7 @@ function SettingsPage({ theme, onThemeChange }: SettingsPageProps) {
                             d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                         ></path>
                     </svg>
-                    <span>Feature coming soon. Stay tuned! 🫡</span>
+                    <span>Coming soon. Stay tuned! 🫡</span>
                 </div>
             </div>
         </section>

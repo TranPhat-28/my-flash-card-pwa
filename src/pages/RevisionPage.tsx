@@ -78,7 +78,7 @@ function RevisionPage() {
                 </div>
             </div>
 
-            <div className="space-y-3 rounded-lg border border-base-300 bg-base-200 p-6">
+            <div className="space-y-3 rounded-lg border border-base-300 bg-base-200 p-4">
                 <div className="flex items-center justify-between gap-3">
                     <h2 className="text-xl font-semibold">Revision Scope</h2>
 
