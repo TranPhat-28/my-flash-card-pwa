@@ -1,4 +1,4 @@
-import { ToastContainer } from "react-toastify";
+import { Slide, ToastContainer } from "react-toastify";
 import { ContextAwareConfirmation } from "react-confirm";
 import {
     BrowserRouter,
@@ -98,7 +98,12 @@ function App() {
                 <ContextAwareConfirmation.ConfirmationRoot />
                 <ToastContainer
                     autoClose={800}
-                    theme={theme === "dark" ? "dark" : "light"}
+                    theme={"colored"}
+                    position={"bottom-right"}
+                    hideProgressBar={true}
+                    transition={Slide}
+                    newestOnTop={true}
+                    pauseOnHover={false}
                 />
             </div>
         </BrowserRouter>
