@@ -3,6 +3,7 @@ import { toast } from "react-toastify";
 import { useAppDispatch } from "../store/hooks";
 import { removeFlashCard } from "../store/slices/collectionSlice";
 import type { FlashCardData } from "../store/types/collectionSlice/types";
+import { confirmDialog } from "./confirmPrompt";
 import { FlashcardEditModal } from "./FlashcardEditModal";
 
 export const FlashcardItem = ({
@@ -58,7 +59,15 @@ export const FlashcardItem = ({
                     <button
                         type="button"
                         className="btn btn-outline btn-error btn-sm"
-                        onClick={() => {
+                        onClick={async () => {
+                            const confirmed = await confirmDialog({
+                                title: "Delete term?",
+                                message: `Are you sure you want to delete "${flashcard.term}"? This action cannot be undone.`,
+                            });
+                            if (!confirmed) {
+                                return;
+                            }
+
                             dispatch(
                                 removeFlashCard({
                                     collectionId,

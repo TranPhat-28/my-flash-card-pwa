@@ -1,4 +1,5 @@
 import { ToastContainer } from "react-toastify";
+import { ContextAwareConfirmation } from "react-confirm";
 import {
     BrowserRouter,
     NavLink,
@@ -94,6 +95,7 @@ function App() {
                     </Route>
                     <Route path="/revision-mode" element={<RevisionMode />} />
                 </Routes>
+                <ContextAwareConfirmation.ConfirmationRoot />
                 <ToastContainer
                     autoClose={800}
                     theme={theme === "dark" ? "dark" : "light"}

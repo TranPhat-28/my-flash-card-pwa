@@ -3,6 +3,7 @@ import { toast } from "react-toastify";
 import { useAppDispatch } from "../store/hooks";
 import { removeCollection } from "../store/slices/collectionSlice";
 import type { CollectionData } from "../store/types/collectionSlice/types";
+import { confirmDialog } from "./confirmPrompt";
 import { FlashcardItem } from "./FlashcardItem";
 import { CollectionEditModal } from "./CollectionEditModal";
 
@@ -59,7 +60,15 @@ export const CollectionItem = ({
                     <button
                         type="button"
                         className="btn btn-outline btn-error btn-sm w-full"
-                        onClick={() => {
+                        onClick={async () => {
+                            const confirmed = await confirmDialog({
+                                title: "Delete collection?",
+                                message: `Are you sure you want to delete "${collection.name}"? This action cannot be undone.`,
+                            });
+                            if (!confirmed) {
+                                return;
+                            }
+
                             dispatch(removeCollection(collection.id));
                             toast.error("Collection deleted!");
                         }}
